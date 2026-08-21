@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flipkart Support Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Flipkart Order Intelligence</p>
+          <h1>Support Assistant</h1>
+          <p class="subhead">Policy answers, return-risk scoring, and image checks in one screen.</p>
+        </div>
+        <button id="resetChat" class="ghost-button" type="button">Reset state</button>
+      </section>
+
+      <section class="workspace">
+        <article class="panel chat-panel">
+          <header>
+            <div>
+              <h2>Agent chat</h2>
+              <p>Part 3 assistant</p>
+            </div>
+            <span class="pill">MOCK_LLM</span>
+          </header>
+          <div id="messages" class="messages">
+            <div class="message assistant">
+              Ask about policy, return risk, or product category.
+            </div>
+          </div>
+          <form id="chatForm" class="composer">
+            <input id="chatInput" name="query" autocomplete="off" placeholder="Example: What is the return window for footwear?">
+            <button type="submit">Send</button>
+          </form>
+        </article>
+
+        <aside class="side-stack">
+          <article class="panel">
+            <header>
+              <div>
+                <h2>Return-risk scorer</h2>
+                <p>Part 1 Random Forest model</p>
+              </div>
+              <span class="pill amber">Part 1</span>
+            </header>
+            <form id="riskForm" class="grid-form">
+              <label>Category
+                <select name="product_category">
+                  <option>Apparel</option>
+                  <option>Electronics</option>
+                  <option>Home</option>
+                  <option>Footwear</option>
+                  <option>Beauty</option>
+                </select>
+              </label>
+              <label>Payment
+                <select name="payment_method">
+                  <option>COD</option>
+                  <option>Prepaid_Card</option>
+                  <option>Prepaid_UPI</option>
+                  <option>Wallet</option>
+                </select>
+              </label>
+              <label>Price INR <input name="price_inr" type="number" value="1800"></label>
+              <label>Discount % <input name="discount_pct" type="number" value="22"></label>
+              <label>Tenure days <input name="customer_tenure_days" type="number" value="450"></label>
+              <label>Prev orders <input name="num_previous_orders" type="number" value="10"></label>
+              <label>Prev returns <input name="num_previous_returns" type="number" value="2"></label>
+              <label>Distance km <input name="delivery_distance_km" type="number" value="150"></label>
+              <label>Delivery days <input name="delivery_days" type="number" value="5"></label>
+              <label>Weekend
+                <select name="is_weekend_order">
+                  <option value="1">Yes</option>
+                  <option value="0">No</option>
+                </select>
+              </label>
+              <button type="submit">Score order</button>
+            </form>
+            <div id="riskOutput" class="result-card muted-card">Score an order to see the Part 1 model probability and bucket.</div>
+          </article>
+
+          <article class="panel">
+            <header>
+              <div>
+                <h2>Product image category</h2>
+                <p>Part 2 Fashion-MNIST classifier</p>
+              </div>
+              <span class="pill green">Part 2</span>
+            </header>
+            <form id="imageForm" class="image-form">
+              <label class="upload-box" style="width: 100%;">
+                <input id="imageUpload" name="image" type="file" accept="image/png,image/jpeg,image/bmp,image/webp">
+              </label>
+              <!-- <div class="or-divider">or</div> -->
+              <!-- <label>Use exported Part 2 sample
+                <select name="image_path">
+                  {% for image in sample_images %}
+                    <option value="{{ image.path }}">{{ image.name }}</option>
+                  {% else %}
+                    <option value="">Run src/part2/export_samples.py first</option>
+                  {% endfor %}
+                </select>
+              </label> -->
+              <button type="submit">Classify image</button>
+            </form>
+            <div id="imagePreview" class="image-preview"></div>
+            <div id="imageOutput" class="result-card muted-card">Upload or choose an image to classify it with the Part 2 model.</div>
+          </article>
+        </aside>
+      </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
