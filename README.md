@@ -64,6 +64,11 @@ The classifier weights are saved to `models/product_classifier.pt`. The image to
 
 Build the local sentence-transformer + FAISS policy index, generate mock-mode transcripts, and evaluate retrieval:
 
+## Implement Picture
+<img width="1920" height="1080" alt="Screenshot (128)" src="https://github.com/user-attachments/assets/75a11f0d-c6c5-4813-ad69-bed51eb8b46d" /><img width="1920" height="1080" alt="Screenshot (127)" src="https://github.com/user-attachments/assets/da25f683-cd26-48a9-b944-597db7105ed4" />
+<img width="1920" height="1080" alt="Screenshot (126)" src="https://github.com/user-attachments/assets/d6eb5ba8-038e-40c9-8fd6-5a946568e9e7" />
+
+
 ```powershell
 python src\part3\build_index.py
 python src\part3\run_transcripts.py
